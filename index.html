@@ -5,22 +5,213 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk</title>
+    <link rel="stylesheet" href="css/style.css">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/parsleyjs@2.9.2/dist/parsley.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body class="m-10">
-    <nav class="">
-        <a href=""></a>
-        <a href=""></a>
-        <a href=""></a>
-        <a href=""></a>
-    </nav>
-    <main>
+<body class="font-semibold">
+    <header>
+        <nav class="flex justify-center items-center w-[100%] h-15 bg-green-500">
+            <img src="img/logo (2).png" class="w-35 h-9 object-cover">
+        </nav>
+    </header>
+    <main class="m-10 flex flex-col gap-4 ">
+        <section class="">
+            <h1 class="text-2xl font-bold ">Tableau de bord</h1>
+            <p class="text-gray-500">Aperçu de votre inventaire et des conditions de la pépinière</p>
+        </section>
+        <section class="flex flex-col items-center justify-center gap-4 md:flex-row">
+            <article class="w-60 p-4 h-auto bg-green-100 rounded-lg flex flex-col items-center justify-center">
+                <svg class="w-15 h-15" fill="#000000" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                        <path
+                            d="M20.87,8.009a9.67,9.67,0,0,0-5.236,2.306A7.676,7.676,0,0,0,16,8a9.463,9.463,0,0,0-3.375-6.781,1,1,0,0,0-1.25,0A9.463,9.463,0,0,0,8,8a7.681,7.681,0,0,0,.366,2.315A9.673,9.673,0,0,0,3.13,8.009,1,1,0,0,0,2.011,9.148C2.7,13.871,7.6,18,11,18v4a1,1,0,0,0,2,0V18c3.419,0,8.218-4.029,8.989-8.852A1,1,0,0,0,20.87,8.009ZM12,3.391A7.075,7.075,0,0,1,14,8a7.08,7.08,0,0,1-2,4.61A7.08,7.08,0,0,1,10,8,7.075,7.075,0,0,1,12,3.391ZM4.408,10.33a8.215,8.215,0,0,1,5.183,5.248A8.764,8.764,0,0,1,4.408,10.33Zm10,5.248a8.218,8.218,0,0,1,5.183-5.248A8.767,8.767,0,0,1,14.409,15.578Z">
+                        </path>
+                    </g>
+                </svg>
+                <span class="font-bold">0</span>
+                <p>Références</p>
+            </article>
+            <article
+                class="w-60 p-4 h-auto bg-blue-100 rounded-lg  flex flex-col items-center justify-center font-semibold">
+                <svg class="w-15 h-15" fill="#000000" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                        <path
+                            d="M22,6H19V3a1,1,0,0,0-1-1H14a1,1,0,0,0-1,1V6H11V3a1,1,0,0,0-1-1H6A1,1,0,0,0,5,3V6H2A1,1,0,0,0,1,7V21a1,1,0,0,0,1,1H22a1,1,0,0,0,1-1V7A1,1,0,0,0,22,6ZM15,4h2v7H15ZM7,4H9v7H7ZM21,20H17V15a1,1,0,0,0-2,0v5H9V15a1,1,0,0,0-2,0v5H3V8H5v4a1,1,0,0,0,1,1h4a1,1,0,0,0,1-1V8h2v4a1,1,0,0,0,1,1h4a1,1,0,0,0,1-1V8h2Z">
+                        </path>
+                    </g>
+                </svg>
+                <span class="font-bold">0</span>
+                <p>Unités en stock</p>
+            </article>
+            <article class="w-60 p-4 h-auto bg-red-100 rounded-lg  flex flex-col items-center justify-center">
+                <svg class="w-15 h-15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M8 1C11.866 1 15 2.56689 15 4.5V6C15 6.55228 14.5523 7 14 7H13C11.7295 7.64819 9.95868 8 8 8C6.04132 8 4.27051 7.64819 3 7V8.5C3 9.22569 4.71803 9.83109 7.00053 9.97002C7.55179 10.0036 8 10.4477 8 11C8 11.5523 7.55166 12.0038 7.0005 11.9686C5.44274 11.8692 4.05039 11.5359 3 11V12.5C3 13.2257 4.71803 13.8311 7.00053 13.97C7.55179 14.0036 8 14.4477 8 15C8 15.5523 7.55132 16.004 7.00044 15.9646C3.60793 15.7221 1 14.2634 1 12.5V4.5C1 2.56689 4.134 1 8 1ZM3 4.5C3 3.67163 5.23859 3 8 3C10.7614 3 13 3.67163 13 4.5C13 5.32837 10.7614 6 8 6C5.23859 6 3 5.32837 3 4.5Z"
+                            fill="#0F0F0F"></path>
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M23 11.5C23 9.567 19.866 8 16 8C12.134 8 9 9.567 9 11.5V19.5C9 21.433 12.134 23 16 23C19.866 23 23 21.433 23 19.5V11.5ZM11 19.5C11 20.3284 13.2386 21 16 21C18.7614 21 21 20.3284 21 19.5V18C19.7295 18.6483 17.9587 19 16 19C14.0413 19 12.2705 18.6483 11 18V19.5ZM16 17C13.2386 17 11 16.3284 11 15.5V14C12.2705 14.6483 14.0413 15 16 15C17.9587 15 19.7295 14.6483 21 14V15.5C21 16.3284 18.7614 17 16 17ZM16 10C13.2386 10 11 10.6716 11 11.5C11 12.3284 13.2386 13 16 13C18.7614 13 21 12.3284 21 11.5C21 10.6716 18.7614 10 16 10Z"
+                            fill="#0F0F0F"></path>
+                    </g>
+                </svg>
+                <p><span class="font-bold">0</span>DH</p>
+                <p>Valeur totale du stock</p>
+            </article>
+
+
+        </section>
+
+        <h2 class="text-2xl font-bold">Météo de la pépinière</h2>
+        <section class="bg-green-50 p-6 rounded-lg flex flex-col gap-4 justify-center items-center">
+            <div class="flex flex-col md:flex-row gap-4">
+                <label for="ville">choisir une ville</label>
+                <select id="ville" class="border border-2 border-green-500 rounded-lg">
+                    <option value="Safi">Safi</option>
+                    <option value="Rabat">Rabat</option>
+                    <option value="Casablanca">Casablanca</option>
+                    <option value="Agadir">Agadir</option>
+                    <option value="Marrakech">Marrakech</option>
+                    <option value="Nador">Nador</option>
+                    <option value="Meknès">Meknès</option>
+                    <option value="Youssoufia">Youssoufia</option>
+                </select>
+                <button class="bg-green-600 p-2 rounded-lg">
+                    Rechercher
+                </button>
+            </div>
+            <div class="flex flex-col md:flex-row gap-4">
+                <article class="bg-white p-4 rounded-lg">
+                    <p>Température</p>
+                    <span>-°C</span>
+                </article>
+                <article class="bg-white p-4 rounded-lg">
+                    <p>Vitesse du vent</p>
+                    <span>- km/h</span>
+                </article>
+                <article class="bg-white p-4 rounded-lg">
+                    <p>Précipitations</p>
+                    <span>-- mm</span>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+        <h2 class="text-2xl font-bold">Inventaire des plantes</h2>
+        <section class="flex flex-col items-center justify-center gap-4 md:flex-row ">
+            <input type="text" placeholder="rechercher" class="border border-2 w-60 border-green-500 rounded-lg p-2">
+            <select class="w-60 p-2 border border-2 border-green-500 rounded-lg" id="catigorie">
+                <option value="tout">Toutes les catégories</option>
+                <option value="Plant">Plante d'intérieur</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Arbre">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+            <select class="w-60 p-2 border border-2 border-green-500 rounded-lg" id="filter">
+                <option value="nom-asc">Nom (A-Z)</option>
+                <option value="nom-desc">Nom (Z-A)</option>
+                <option value="prix-asc">Prix croissant</option>
+                <option value="prix-desc">Prix décroissant</option>
+                <option value="quantite-asc">Quantité croissante</option>
+                <option value="quantite-desc">Quantité décroissante</option>
+
+            </select>
+            <a href="#form" id="btnform" class="bg-green-600 p-3 rounded-lg">+ Ajouter une plante</a>
+
+        </section>
+
+
 
 
     </main>
+    <div id="modal" class="hidden flex">
+        <section id="formajouter" class="bg-green-50 p-6 rounded-xl">
+            <div class="flex justify-between">
+
+                <h2 class="text-2xl font-bold">Ajouter une plante</h2>
+                <button id="frmer-modal"
+                    class="text-red-500 text-2xl p-1 h-6 flex justify-center items-center  rounded-2xl">&times;</button>
+            </div>
+            <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="nom">Nom commun</label>
+                    <input type="text" id="nom" name="nom" placeholder="Ex: Menthe" required
+                        class="w-full border p-2 rounded-lg">
+
+                </div>
+                <div>
+                    <label for="scientifique">Nom scientifique</label>
+                    <input type="text" id="scientifique" name="scientifique" placeholder="Ex: Mentha" required
+                        class="w-full border p-2 rounded-lg">
+                </div>
+                <div>
+                    <label for="catigory">Catégorie</label>
+                    <select name="" id="" class="w-full border p-2 rounded-lg">
+                        <option value="Choisir">Choisir une catégorie</option>
+                        <option value="interieur">Plante d'intérieur</option>
+                        <option value="aromatique">Aromatique</option>
+                        <option value="arbre">Arbre fruitier</option>
+                        <option value="succulente">Succulente</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="exposition">Exposition</label>
+                    <select id="exposition" required class="w-full border p-2 rounded-lg">
+                        <option value="">Choisir l'exposition</option>
+                        <option value="soleil">Plien soleil</option>
+                        <option value="mi-ombre">Mi-ombre</option>
+                        <option value="ombre">Ombre</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="quantite">Quantité</label>
+                    <input type="number" id="quantite" name="quantite" class="w-full border p-2 rounded-lg" required
+                        min="0">
+                </div>
+                <div>
+                    <label for="prix">Prix unitaire par (DH)</label>
+                    <input type="number" id="prix" name="prix" required class="w-full border p-2 rounded-lg">
+                </div>
+                <div class="md:col-span-2">
+                    <label for="image">URL image (optinnel)</label>
+                    <input type="url" id="image" name="image" placeholder="https://example.com/plante.jpg"
+                        class="w-full border p-2 rounded-lg">
+                </div>
+                <div class="md:col-span-2 flex gap-3">
+
+                    <button type="submit" id="save-plant" class="bg-green-600 text-white p-3 rounded-lg">
+                        Enregistrer
+                    </button>
+
+                    <button type="reset" class="bg-gray-300 p-3 rounded-lg">
+                        Annuler
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </section>
+    </div>
+    <script type="module" src="js/main.js"></script>
+
 </body>
+
 
 </html>
