@@ -3,6 +3,7 @@ import { getdata , numberAfficher } from "./kpi.js";
 import { afficherplanet } from "./inventory.js";
 import { filtercart } from "./filters.js";
 import { event } from "./weather.js";
+import { validation } from "./validation.js";
 
 afficherform()
   let data = await getdata()
@@ -11,4 +12,5 @@ afficherplanet(plants)
 numberAfficher(plants)
 filtercart(plants)
 event()
+validation()
 

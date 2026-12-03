@@ -26,20 +26,35 @@ export async function meteo(latitude, longitude) {
 }
 export function event() {
     btnrecherchv.addEventListener('click', async () => {
+        btnrecherchv.textContent = "Rechercher..."
         let ville = nomvill.value.trim()
         if (ville === "") {
-            btnrecherchv.disabled = true
             msggerr.textContent = 'entrez le nom de ville'
+            temperateur.textContent = `-°C`
+            vent.textContent=`- km/h`
+            precipitations.textContent=`-- mm`
+             btnrecherchv.textContent = "Rechercher"
             return
         }
         try {
             let data = await getville(ville)
-            let metio = await meteo(data.latitude, data.longitude)
-            
-            
+            let metio = await meteo(data.latitude, data.longitude) 
             temperateur.textContent = `${metio.temperature_2m} °C`
             vent.textContent=`${metio.wind_speed_10m} Km/h`
             precipitations.textContent=`${metio.precipitation} mm`
+            if(metio.precipitation > 0){
+                msggerr.textContent ="Il pleut, pensez à protéger vos plantes"
+            }else if(metio.temperature_2m >30){
+                msggerr.textContent = "Arrosez les plantes tot le matin"
+            }else if(metio.wind_speed_10m >30){
+                msggerr.textContent = "Protégez vos plantes fragiles du vent"
+            }else if(metio.temperature_2m <= 5){
+                msggerr.textContent ="Protegez vos plantes sensibles du froid"
+
+            }else{
+                msggerr.textContent = "Conditions favorables pour les plantes"
+            }
+                    btnrecherchv.textContent = "Rechercher"
 
         } catch(error) {
             msggerr.textContent=error.message
