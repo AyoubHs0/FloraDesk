@@ -1,4 +1,4 @@
-import { getdata } from "./kpi.js";
+import { getdata } from "./Api.js";
 const name = document.querySelector('#nom')
 const scientifique = document.querySelector('#scientifique')
 const catigor = document.querySelector('#catigory')

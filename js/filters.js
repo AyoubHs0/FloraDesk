@@ -1,6 +1,6 @@
 
 import { afficherplanet } from "./inventory.js";
-import { numberAfficher } from "./kpi.js";
+import { numberAfficher } from "./Api.js";
 
 let inprecherche = document.querySelector('#inprecherche');
 let meg = document.querySelector('#messagetext');
