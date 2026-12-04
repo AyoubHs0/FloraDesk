@@ -13,7 +13,6 @@ export async function getville(nomville) {
     if (!data.results || data.results.length === 0) {
         throw new Error("Aucun résultat trouvé pour la ville spécifiée.");
     }
-    console.log(data.results[0]);
     return data.results[0]
 }
 export async function meteo(latitude, longitude) {
@@ -30,6 +29,7 @@ export async function meteo(latitude, longitude) {
 export function event() {
     btnrecherchv.addEventListener('click', async () => {
         btnrecherchv.textContent = "Rechercher..."
+        btnrecherchv.classList.add('cursor-loading')
         let ville = nomvill.value.trim()
         if (ville === "") {
             msggerr.textContent = 'entrez le nom de ville'
@@ -66,7 +66,8 @@ export function event() {
             precipitations.textContent=`-- mm`
             btnrecherchv.textContent = "Rechercher"
         }finally{
-            btnrecherchv.disabled=false
+            
+            btnrecherchv.classList.remove('cursor-loading')
         }
     })
 }

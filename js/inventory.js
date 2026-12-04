@@ -7,7 +7,8 @@ const quantity = document.querySelector('#quantite')
 const prix = document.querySelector('#prix')
 const image = document.querySelector('#image')
 const modal = document.querySelector('#modal')
-
+const btnsave = document.querySelector('#save-plant')
+const textmodifie = document.querySelector('#text-form')
 let plantsContainer = document.querySelector('#plants-container')
 export function afficherplanet(data) {
     plantsContainer.innerHTML=""
@@ -54,8 +55,9 @@ export function afficherplanet(data) {
             let ee = e.target
             if(ee.dataset.name==="modifie"){
                 modifier(element,data)
+                 
             }else if(ee.dataset.name==="delete"){
-                const confirme = confirm("are you shour ")
+                const confirme = confirm("Voulez-vous vraiment supprimer cette plante ?")
                 if(confirme === true){
                 sumprimer(element ,data)
                 }
@@ -63,8 +65,12 @@ export function afficherplanet(data) {
         })
     });
 }
+let idmodifie = null
 function modifier(target,data){
+    idmodifie = target.id
     modal.classList.remove('hidden')
+    btnsave.textContent ="modifie"
+    textmodifie.textContent="modifier une plante"
 
     name.value = target.name
     scientifique.value = target.scientificName
@@ -73,7 +79,7 @@ function modifier(target,data){
     quantity.value = target.quantity
     prix.value = target.price
     image.value = target.image
-    sumprimer(target,data)
+    
     
 }
 
@@ -85,4 +91,10 @@ function sumprimer(target ,data){
         data.splice(index, 1)
     }
     afficherplanet(data)
+}
+export function rtidmodi(){
+    return idmodifie
+}
+export function resetidmodi(){
+    idmodifie = null
 }

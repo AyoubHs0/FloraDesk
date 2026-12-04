@@ -1,5 +1,7 @@
 import { afficherplanet } from "./inventory.js"
-const btnsave = document.querySelector('#save-planet')
+import { rtidmodi,resetidmodi } from "./inventory.js"
+
+
 const form = document.querySelector('#form')
 const name = document.querySelector('#nom')
 const scientifique = document.querySelector('#scientifique')
@@ -12,6 +14,8 @@ const modal = document.querySelector('#modal')
 
 export function validation(plantes) {
     form.addEventListener('submit', (e) => {
+        btnsave.textContent = "Enregistrement"
+        textmodifie.textContent = "Ajouter une plante"
         const nom = name.value.trim()
         const scientifiqu = scientifique.value.trim()
         const quantite = quantity.value.trim()
@@ -24,7 +28,6 @@ export function validation(plantes) {
             alert("Veuillez remplir tous les champs obligatoires")
             return
         }
-        console.log(nom, scientifiqu, quantite, catigori, expo, price)
         if (!/^[A-Za-zÀ-ÿ' -]{2,20}$/.test(nom)) {
             alert('"Nom invalide')
             return
@@ -47,7 +50,7 @@ export function validation(plantes) {
         }
         
         let plant = {
-            id: "plat-" + Date.now(),
+            id: rtidmodi()||"plat-" + Date.now(),
             name: nom,
             scientificName: scientifiqu,
             category: catigori,
@@ -60,21 +63,36 @@ export function validation(plantes) {
         ajouterplantes(plantes,plant)
         form.reset()
         modal.classList.add('hidden')
-        alert("le planet ajouter avec succes")
+        
 
 
     })
     
-     
-
-
-
-
 
 }
-export function ajouterplantes(plantes,planet){
-    plantes.push(planet)
-    afficherplanet(plantes)
+export function ajouterplantes(plantes, planet) {
+
+    let idr = rtidmodi();
+
+    if (idr !== null) {
+
+        let index = plantes.findIndex((e) => {
+            return e.id === idr;
+        });
+
+        if (index !== -1) {
+            plantes[index] = planet;
+            alert("le planet modifier avec succes")
+        }
+
+    } else {
+        plantes.push(planet);
+        alert("le planet ajouter avec succes")
+    }
+
+    afficherplanet(plantes);
+    resetidmodi();
+    
 
 }
 
