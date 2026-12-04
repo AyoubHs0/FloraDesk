@@ -1,4 +1,13 @@
 import { getdata } from "./kpi.js";
+const name = document.querySelector('#nom')
+const scientifique = document.querySelector('#scientifique')
+const catigor = document.querySelector('#catigory')
+const exposition = document.querySelector('#exposition')
+const quantity = document.querySelector('#quantite')
+const prix = document.querySelector('#prix')
+const image = document.querySelector('#image')
+const modal = document.querySelector('#modal')
+
 let plantsContainer = document.querySelector('#plants-container')
 export function afficherplanet(data) {
     plantsContainer.innerHTML=""
@@ -36,10 +45,44 @@ export function afficherplanet(data) {
         let icons = document.createElement('div')
         icons.className = "flex justify-between p-2 w-full"
         icons.innerHTML = `
-        <img src="img/pencil.png" class="w-8 h-8 object-cover cursor-pointer">
-        <img src="img/delete.png" class="w-8 h-8 object-cover cursor-pointer">
+        <img data-name="modifie" src="img/pencil.png" class="w-8 h-8 object-cover cursor-pointer">
+        <img data-name="delete" src="img/delete.png" class="w-8 h-8 object-cover cursor-pointer">
         `
         div.appendChild(icons)
         plantsContainer.appendChild(div)
+        icons.addEventListener('click',function(e){
+            let ee = e.target
+            if(ee.dataset.name==="modifie"){
+                modifier(element,data)
+            }else if(ee.dataset.name==="delete"){
+                const confirme = confirm("are you shour ")
+                if(confirme === true){
+                sumprimer(element ,data)
+                }
+            }
+        })
     });
+}
+function modifier(target,data){
+    modal.classList.remove('hidden')
+
+    name.value = target.name
+    scientifique.value = target.scientificName
+    catigor.value = target.category
+    exposition.value = target.exposition
+    quantity.value = target.quantity
+    prix.value = target.price
+    image.value = target.image
+    sumprimer(target,data)
+    
+}
+
+function sumprimer(target ,data){
+    const index = data.findIndex((plant) => {
+        return plant.id === target.id
+    })
+    if (index !== -1) {
+        data.splice(index, 1)
+    }
+    afficherplanet(data)
 }

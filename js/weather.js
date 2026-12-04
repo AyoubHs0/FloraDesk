@@ -17,12 +17,15 @@ export async function getville(nomville) {
     return data.results[0]
 }
 export async function meteo(latitude, longitude) {
-    let response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation&timezone=auto`)
+    let response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m&daily=precipitation_sum&forecast_days=1&timezone=auto`)
     if (!response.ok) {
         throw new Error("Erreur lors de la récupération de la météo")
     }
     let data = await response.json()
-    return data.current
+    return {
+            ...data.current,
+            precipitation: data.daily.precipitation_sum[0]
+        }
 }
 export function event() {
     btnrecherchv.addEventListener('click', async () => {
@@ -61,6 +64,7 @@ export function event() {
             temperateur.textContent = `-°C`
             vent.textContent=`- km/h`
             precipitations.textContent=`-- mm`
+            btnrecherchv.textContent = "Rechercher"
         }finally{
             btnrecherchv.disabled=false
         }
